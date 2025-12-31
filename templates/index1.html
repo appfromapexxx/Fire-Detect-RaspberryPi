@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="refresh" content="2">
+    <title>酒精濃度偵測</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍷</text></svg>">
+</head>
+
+<body>
+    <!-- 動態背景 -->
+    <div class="bg-animation"></div>
+
+    <!-- 主容器 -->
+    <div class="container">
+        <div
+            class="card {% if level == '安全' %}status-safe{% elif level == '注意' %}status-warning{% else %}status-danger{% endif %}">
+            <!-- 標題 -->
+            <h1 class="title">🍷 酒精濃度偵測</h1>
+            <p class="subtitle">Alcohol Level Detection</p>
+
+            <!-- 狀態圖示 -->
+            <div class="alcohol-container">
+                <div class="alcohol-level {% if 'greencup' in img1 %}active{% endif %}">
+                    <img src="{{ img1 }}" alt="Level 1">
+                    <span class="alcohol-label">安全</span>
+                </div>
+                <div class="alcohol-level {% if 'yellowcup' in img2 %}active{% endif %}">
+                    <img src="{{ img2 }}" alt="Level 2">
+                    <span class="alcohol-label">注意</span>
+                </div>
+                <div class="alcohol-level {% if 'redcup' in img3 %}active{% endif %}">
+                    <img src="{{ img3 }}" alt="Level 3">
+                    <span class="alcohol-label">危險</span>
+                </div>
+            </div>
+
+            <!-- 狀態文字 -->
+            {% if level == '安全' %}
+            <p class="status-text">✅ 濃度正常</p>
+            <p class="status-description">酒精濃度在安全範圍內</p>
+            {% elif level == '注意' %}
+            <p class="status-text">⚠️ 請注意</p>
+            <p class="status-description">偵測到中等酒精濃度</p>
+            {% else %}
+            <p class="status-text">🚨 濃度過高！</p>
+            <p class="status-description">酒精濃度超過安全標準</p>
+            {% endif %}
+        </div>
+
+        <!-- 頁尾 -->
+        <div class="footer">
+            <p>Powered by Raspberry Pi • 每 2 秒自動更新</p>
+        </div>
+    </div>
+</body>
+
+</html>

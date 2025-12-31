@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="refresh" content="2">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔥</text></svg>">
+</head>
+
+<body>
+    <!-- 動態背景 -->
+    <div class="bg-animation"></div>
+    
+    <!-- 主容器 -->
+    <div class="container">
+        <div class="card {% if 'fireblue' in img %}status-safe{% else %}status-danger{% endif %}">
+            <!-- 標題 -->
+            <h1 class="title">🔥 火災偵測系統</h1>
+            <p class="subtitle">Fire Detection System</p>
+            
+            <!-- 狀態圖示 -->
+            <div class="status-icon">
+                <img src="{{ img }}" alt="Fire Status">
+            </div>
+            
+            <!-- 狀態文字 -->
+            {% if 'fireblue' in img %}
+            <p class="status-text">✅ 環境安全</p>
+            <p class="status-description">目前未偵測到火焰或煙霧</p>
+            {% else %}
+            <p class="status-text">🚨 火災警報！</p>
+            <p class="status-description">偵測到火焰！請立即確認現場狀況</p>
+            {% endif %}
+        </div>
+        
+        <!-- 頁尾 -->
+        <div class="footer">
+            <p>Powered by Raspberry Pi • 每 2 秒自動更新</p>
+        </div>
+    </div>
+</body>
+
+</html>

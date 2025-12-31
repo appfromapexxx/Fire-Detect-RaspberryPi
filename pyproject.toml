@@ -1,0 +1,26 @@
+[project]
+name = "fire-detect-raspberrypi"
+version = "1.0.0"
+description = "Raspberry Pi 火災偵測與 LINE 警報通知系統"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "appfromape" }]
+keywords = ["raspberry-pi", "fire-detection", "line-notify", "iot", "flask"]
+
+dependencies = [
+    "flask>=2.0.0",
+    "requests>=2.25.0",
+    "python-dotenv>=1.0.0",
+    "netifaces>=0.11.0",
+]
+
+[project.urls]
+Repository = "https://github.com/appfromapexxx/Fire-Detect-RaspberryPi"
+
+[tool.uv]
+dev-dependencies = []
+
+# 注意: 以下套件需在 Raspberry Pi 上透過系統套件管理器安裝
+# - RPi.GPIO: sudo apt install python3-rpi.gpio
+# - picamera: sudo apt install python3-picamera

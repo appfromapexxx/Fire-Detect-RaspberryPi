@@ -1,0 +1,313 @@
+/* ==============================================
+   Fire-Detect-RaspberryPi 現代化樣式
+   深色主題 + Glassmorphism 效果
+   ============================================== */
+
+/* CSS 變數 */
+:root {
+    /* 主色調 */
+    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --danger-gradient: linear-gradient(135deg, #f5365c 0%, #f56036 100%);
+    --success-gradient: linear-gradient(135deg, #2dce89 0%, #11cdef 100%);
+    --warning-gradient: linear-gradient(135deg, #fb6340 0%, #fbb140 100%);
+    
+    /* 背景色 */
+    --bg-dark: #0a0a1a;
+    --bg-card: rgba(255, 255, 255, 0.05);
+    --bg-glass: rgba(255, 255, 255, 0.1);
+    
+    /* 文字色 */
+    --text-primary: #ffffff;
+    --text-secondary: rgba(255, 255, 255, 0.7);
+    --text-muted: rgba(255, 255, 255, 0.5);
+    
+    /* 邊框 */
+    --border-glass: rgba(255, 255, 255, 0.18);
+    
+    /* 陰影 */
+    --shadow-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    --shadow-glow-danger: 0 0 60px rgba(245, 54, 92, 0.5);
+    --shadow-glow-success: 0 0 60px rgba(45, 206, 137, 0.5);
+    
+    /* 動畫 */
+    --transition-fast: 0.2s ease;
+    --transition-normal: 0.3s ease;
+    --transition-slow: 0.5s ease;
+}
+
+/* 重置與基礎樣式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-dark);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+/* 動態背景 */
+.bg-animation {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: 
+        radial-gradient(ellipse at 20% 80%, rgba(102, 126, 234, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(118, 75, 162, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, rgba(245, 54, 92, 0.08) 0%, transparent 60%);
+    animation: bgPulse 8s ease-in-out infinite;
+}
+
+@keyframes bgPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+/* 主容器 */
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem;
+    width: 100%;
+    max-width: 500px;
+}
+
+/* Glassmorphism 卡片 */
+.card {
+    background: var(--bg-glass);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--border-glass);
+    border-radius: 24px;
+    padding: 3rem 2rem;
+    width: 100%;
+    box-shadow: var(--shadow-glass);
+    text-align: center;
+    transition: var(--transition-normal);
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-glass), 0 12px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* 標題 */
+.title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.subtitle {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+}
+
+/* 狀態圖示容器 */
+.status-icon {
+    width: 180px;
+    height: 180px;
+    margin: 0 auto 2rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: var(--transition-normal);
+}
+
+.status-icon img {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 20px rgba(0, 0, 0, 0.3));
+    transition: var(--transition-normal);
+}
+
+/* 安全狀態 */
+.status-safe .status-icon {
+    background: linear-gradient(135deg, rgba(45, 206, 137, 0.2) 0%, rgba(17, 205, 239, 0.2) 100%);
+    box-shadow: var(--shadow-glow-success);
+}
+
+.status-safe .status-text {
+    color: #2dce89;
+}
+
+/* 危險狀態 */
+.status-danger .status-icon {
+    background: linear-gradient(135deg, rgba(245, 54, 92, 0.3) 0%, rgba(245, 96, 54, 0.3) 100%);
+    box-shadow: var(--shadow-glow-danger);
+    animation: dangerPulse 1s ease-in-out infinite;
+}
+
+.status-danger .status-icon img {
+    animation: shake 0.5s ease-in-out infinite;
+}
+
+.status-danger .status-text {
+    color: #f5365c;
+    animation: blink 0.8s ease-in-out infinite;
+}
+
+@keyframes dangerPulse {
+    0%, 100% { 
+        box-shadow: 0 0 40px rgba(245, 54, 92, 0.4);
+        transform: scale(1);
+    }
+    50% { 
+        box-shadow: 0 0 80px rgba(245, 54, 92, 0.6);
+        transform: scale(1.02);
+    }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* 狀態文字 */
+.status-text {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    transition: var(--transition-normal);
+}
+
+.status-description {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+/* 酒精感測頁面專用 */
+.alcohol-container {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 1rem;
+    margin: 2rem 0;
+}
+
+.alcohol-level {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.alcohol-level img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    opacity: 0.3;
+    filter: grayscale(100%);
+    transition: var(--transition-normal);
+}
+
+.alcohol-level.active img {
+    opacity: 1;
+    filter: grayscale(0%);
+    transform: scale(1.1);
+    filter: drop-shadow(0 4px 20px rgba(0, 0, 0, 0.4));
+}
+
+.alcohol-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.alcohol-level.active .alcohol-label {
+    color: var(--text-primary);
+}
+
+/* 警告狀態 */
+.status-warning .status-icon {
+    background: linear-gradient(135deg, rgba(251, 99, 64, 0.2) 0%, rgba(251, 177, 64, 0.2) 100%);
+    box-shadow: 0 0 60px rgba(251, 99, 64, 0.4);
+}
+
+.status-warning .status-text {
+    color: #fb6340;
+}
+
+/* 頁尾資訊 */
+.footer {
+    margin-top: 2rem;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.footer a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: var(--transition-fast);
+}
+
+.footer a:hover {
+    color: var(--text-primary);
+}
+
+/* 響應式設計 */
+@media (max-width: 480px) {
+    .container {
+        padding: 1rem;
+    }
+    
+    .card {
+        padding: 2rem 1.5rem;
+        border-radius: 20px;
+    }
+    
+    .title {
+        font-size: 1.5rem;
+    }
+    
+    .status-icon {
+        width: 150px;
+        height: 150px;
+    }
+    
+    .status-icon img {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .alcohol-container {
+        gap: 0.5rem;
+    }
+    
+    .alcohol-level img {
+        width: 60px;
+        height: 60px;
+    }
+}
+
+/* 載入 Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap');
